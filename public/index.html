@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Benito Code Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./app.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <div class="brand-badge">B</div>
+          <div>
+            <p class="eyebrow">Benito Code Generator</p>
+            <h1>Prompt-to-website workspace with live editing</h1>
+          </div>
+        </div>
+
+        <div class="topbar-meta">
+          <div class="meta-stack">
+            <span class="meta-label">Project</span>
+            <strong id="project-label">Loading</strong>
+          </div>
+          <button class="ghost-btn compact-btn" id="preview-toggle-btn">Show preview</button>
+          <span class="status-pill" id="status-pill" data-state="ready">Ready</span>
+        </div>
+      </header>
+
+      <section class="hero-card panel">
+        <div class="hero-copy">
+          <p class="eyebrow">Builder</p>
+          <h2>Describe the website in your own words</h2>
+          <p class="panel-copy">
+            Ask for the style, colours, sections, tone, and layout you want.
+            Generate the draft, edit the code directly, and open the preview
+            only when you want to inspect the result.
+          </p>
+        </div>
+
+        <div class="builder-panel">
+          <textarea
+            id="prompt-input"
+            rows="6"
+            placeholder="Build a premium university website in black, gold, and deep red with hero, admissions, programs, testimonials, FAQ, and contact sections."
+          ></textarea>
+
+          <div class="helper-row">
+            <p class="shortcut-note">Press Enter to generate. Use Shift+Enter for a new line. Ask for colours, sections, animations, layout, or tone.</p>
+            <div class="engine-note" id="engine-note">Checking generator mode...</div>
+          </div>
+
+          <div class="prompt-actions">
+            <button class="primary-btn" id="prompt-submit-btn">Generate</button>
+            <button class="ghost-btn" id="review-btn">Review</button>
+            <button class="ghost-btn" id="repair-btn">Fix issues</button>
+            <button class="ghost-btn" id="responsive-btn">Make responsive</button>
+            <button class="ghost-btn" id="polish-btn">Polish</button>
+            <button class="ghost-btn" id="reset-btn">Reset</button>
+          </div>
+
+          <div class="chip-row">
+            <button
+              class="prompt-chip"
+              data-prompt="Build a premium ecommerce website in black, gold, and deep red with hero, featured products, testimonials, FAQ, and contact sections."
+            >
+              Ecommerce
+            </button>
+            <button
+              class="prompt-chip"
+              data-prompt="Build a modern church website with hero, ministries, events, testimonials, and contact."
+            >
+              Church
+            </button>
+            <button
+              class="prompt-chip"
+              data-prompt="Build a luxury hotel website in black, gold, and deep red with rooms, gallery, testimonials, booking, and FAQ."
+            >
+              Hotel
+            </button>
+            <button
+              class="prompt-chip"
+              data-prompt="Build a premium school website with admissions, programs, student life, testimonials, FAQ, and contact."
+            >
+              School
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <main class="content-grid" id="content-grid">
+        <section class="panel editor-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Code</p>
+              <h2 id="editor-file-label">index.html</h2>
+            </div>
+
+            <div class="editor-head-meta">
+              <span class="meta-chip" id="editor-meta">0 lines | 0 chars</span>
+            </div>
+          </div>
+
+          <div class="file-list compact-file-list" id="file-list"></div>
+          <div class="editor-tabs" id="file-tabs"></div>
+
+          <div class="editor-stage">
+            <pre class="editor-lines" id="editor-lines" aria-hidden="true"></pre>
+            <textarea
+              id="editor-input"
+              class="editor-input"
+              spellcheck="false"
+              aria-label="Website code editor"
+            ></textarea>
+          </div>
+
+          <div class="editor-footer">
+            <div class="editor-status">
+              <span id="cursor-status">Line 1, Col 1</span>
+              <span id="editor-note">Workspace loads here.</span>
+            </div>
+
+            <div class="editor-actions">
+              <button class="ghost-btn compact-btn" id="copy-file-btn">Copy file</button>
+              <button class="ghost-btn compact-btn" id="download-btn">Download files</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="preview-shell" id="preview-shell" hidden>
+          <section class="panel preview-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Preview</p>
+                <h2>Live preview</h2>
+              </div>
+              <span class="live-pill" id="preview-state">Synced</span>
+            </div>
+
+            <iframe
+              id="preview-frame"
+              title="Website preview"
+              sandbox="allow-scripts"
+            ></iframe>
+
+            <div class="project-summary">
+              <div class="summary-card">
+                <span class="meta-label">Workspace</span>
+                <strong id="workspace-name">project-001</strong>
+              </div>
+              <div class="summary-card">
+                <span class="meta-label">Template</span>
+                <strong id="template-label">Loading</strong>
+              </div>
+              <div class="summary-card">
+                <span class="meta-label">Diagnostics</span>
+                <strong id="diagnostic-label">Loading</strong>
+              </div>
+            </div>
+
+            <div class="feedback-grid">
+              <section class="subpanel">
+                <div class="subpanel-head">
+                  <p class="eyebrow">Issues</p>
+                  <h3>Project checks</h3>
+                </div>
+                <div class="diagnostic-list" id="diagnostic-list"></div>
+              </section>
+
+              <section class="subpanel">
+                <div class="subpanel-head">
+                  <p class="eyebrow">Activity</p>
+                  <h3>Recent changes</h3>
+                </div>
+                <div class="activity-list" id="activity-list"></div>
+              </section>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

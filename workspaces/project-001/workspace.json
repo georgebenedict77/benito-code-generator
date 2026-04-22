@@ -1,0 +1,16 @@
+{
+  "workspaceId": "project-001",
+  "projectName": "custom-website",
+  "templateLabel": "Custom Website",
+  "lastPrompt": "Build a premium creative agency website in black, gold, and deep red with hero, services, projects, process, testimonials, and contact sections.",
+  "currentFile": "index.html",
+  "updatedAt": "2026-04-20T08:48:19.945Z",
+  "activity": [
+    {
+      "time": "11:48",
+      "message": "Reset workspace to the premium starter showcase."
+    }
+  ],
+  "generationSummary": "Workspace reset to the premium starter showcase.",
+  "lastEngineMode": "template"
+}
