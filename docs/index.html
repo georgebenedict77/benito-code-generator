@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Benito Code Generator is a prompt-to-website workspace with editable code, optional AI generation, and live preview."
+    />
+    <title>Benito Code Generator | Showcase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <p class="eyebrow">Benito Code Generator</p>
+        <nav>
+          <a href="#overview">Overview</a>
+          <a href="#features">Features</a>
+          <a href="#screens">Screens</a>
+          <a href="#setup">Setup</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero-card" id="overview">
+          <div class="hero-copy">
+            <p class="eyebrow">Prompt-to-website studio</p>
+            <h1>Generate, edit, review, and preview frontend projects in one workspace.</h1>
+            <p>
+              Benito Code Generator is a lightweight coding studio that turns
+              prompts into editable HTML, CSS, and JavaScript files. It supports
+              a fast local studio mode and an optional OpenAI-powered workflow
+              for stronger generation and review.
+            </p>
+            <div class="actions">
+              <a class="button primary" href="https://github.com/georgebenedict77/benito-code-generator">View repository</a>
+              <a class="button secondary" href="./demo/">Open generated sample</a>
+            </div>
+          </div>
+
+          <div class="hero-panel">
+            <div class="panel-card">
+              <span class="meta">Use case</span>
+              <strong>Frontend concepting</strong>
+              <p>Turn broad briefs into files a developer can actually open and improve.</p>
+            </div>
+            <div class="panel-card">
+              <span class="meta">Modes</span>
+              <strong>Local + OpenAI</strong>
+              <p>Runs offline in studio mode and upgrades into model-backed generation when configured.</p>
+            </div>
+            <div class="panel-card">
+              <span class="meta">Workflow</span>
+              <strong>Prompt, edit, preview</strong>
+              <p>The live preview stays optional so the editor keeps priority until the user wants to inspect the result.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-card" id="features">
+          <div class="section-heading">
+            <p class="eyebrow">Highlights</p>
+            <h2>What makes the project useful</h2>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card">
+              <h3>Editable output</h3>
+              <p>The generator writes plain `index.html`, `style.css`, and `script.js` files instead of hiding results behind opaque tooling.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Workspace flow</h3>
+              <p>Prompt input, file explorer, editor, diagnostics, actions, and preview all live in the same interface.</p>
+            </article>
+            <article class="feature-card">
+              <h3>AI with fallback</h3>
+              <p>The app still works without an API key through a local generator, while OpenAI mode adds stronger generation and review.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Showable engineering</h3>
+              <p>The repository includes CI checks, release notes, licensing, and public showcase assets for portfolio review.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="content-card" id="screens">
+          <div class="section-heading">
+            <p class="eyebrow">Screens</p>
+            <h2>Workspace and output snapshots</h2>
+          </div>
+
+          <div class="image-grid">
+            <figure class="image-card">
+              <img src="./screenshots/workspace-editor.png" alt="Workspace editor view" />
+              <figcaption>Editor-first workspace view</figcaption>
+            </figure>
+            <figure class="image-card">
+              <img src="./screenshots/showcase-page.png" alt="Public Benito Code Generator showcase page" />
+              <figcaption>Public-facing showcase page</figcaption>
+            </figure>
+            <figure class="image-card">
+              <img src="./screenshots/generated-sample.png" alt="Generated sample website" />
+              <figcaption>Example generated output</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="content-card split-card" id="setup">
+          <div>
+            <div class="section-heading">
+              <p class="eyebrow">Run locally</p>
+              <h2>Quick start</h2>
+            </div>
+            <ol class="steps">
+              <li>Clone the repository.</li>
+              <li>Run <code>npm install</code>.</li>
+              <li>Run <code>npm run start</code>.</li>
+              <li>Open <code>http://localhost:3000</code>.</li>
+            </ol>
+          </div>
+
+          <div class="code-card">
+            <pre><code>npm install
+npm run check
+npm run start</code></pre>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

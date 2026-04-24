@@ -6,6 +6,9 @@ const state = {
   isPreviewVisible: false,
 };
 
+const queryParams = new URLSearchParams(window.location.search);
+const previewMode = String(queryParams.get("previewMode") || "").toLowerCase();
+
 const workspaceName = document.querySelector("#workspace-name");
 const projectLabel = document.querySelector("#project-label");
 const statusPill = document.querySelector("#status-pill");
@@ -58,6 +61,21 @@ function renderEngineNote(workspace) {
 
   engineNote.dataset.mode = engine.mode || "template";
   engineNote.textContent = `${engine.label}: ${engine.note}`;
+}
+
+function initializeFromQuery() {
+  const shouldOpenPreview = ["1", "true", "yes"].includes(
+    String(queryParams.get("preview") || "").toLowerCase()
+  );
+  const promptPrefill = queryParams.get("prompt");
+
+  if (shouldOpenPreview) {
+    state.isPreviewVisible = true;
+  }
+
+  if (promptPrefill) {
+    promptInput.value = promptPrefill;
+  }
 }
 
 function applyPreviewVisibility() {
@@ -127,6 +145,13 @@ function refreshPreview() {
     return;
   }
 
+  if (previewMode === "page" && state.workspace && state.workspace.previewUrl) {
+    previewFrame.removeAttribute("srcdoc");
+    previewFrame.src = `${state.workspace.previewUrl}?ts=${Date.now()}`;
+    return;
+  }
+
+  previewFrame.removeAttribute("src");
   previewFrame.srcdoc = buildPreviewDocument();
 }
 
@@ -476,5 +501,6 @@ editorInput.addEventListener("keydown", (event) => {
   }
 });
 
+initializeFromQuery();
 loadWorkspace();
 applyPreviewVisibility();

@@ -1,10 +1,24 @@
 {
   "name": "benito-code-generator",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Workspace-based AI website builder with live preview",
+  "version": "1.0.1",
+  "description": "Workspace-based AI website builder with live preview and optional OpenAI generation",
   "type": "commonjs",
+  "homepage": "https://georgebenedict77.github.io/benito-code-generator/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/georgebenedict77/benito-code-generator.git"
+  },
+  "license": "MIT",
+  "keywords": [
+    "ai",
+    "website-builder",
+    "prompt-to-code",
+    "live-preview",
+    "openai"
+  ],
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "dev": "node server.js",
+    "check": "node scripts/check.js"
   }
 }
